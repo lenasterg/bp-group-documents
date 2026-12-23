@@ -3,7 +3,7 @@ Contributors: lenasterg, NTS on cti.gr, sch.gr
 Tags:  buddypress, group documents, file, storage, widget
 Requires at least: 4.6
 Tested up to: 6.7.2
-Stable tag: 2.1
+Stable tag: 2.1.1
 License:           GNU General Public License v2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 										  
@@ -36,7 +36,7 @@ PLEASE: If you have any issues or it doesn't work for you, please report in supp
 
 ## Installation 
 
-Make sure Wordpress and BuddyPress are installed and active.
+Make sure WordPress and BuddyPress are installed and active.
 
 Copy the plugin folder buddypress-group-documents/ into /wp-content/plugins/
 
@@ -96,6 +96,9 @@ Add to your Customizer 'Custom CSS' panel the following:
 
 
 ## Changelog
+= Version 2.1.1 (23 December 2026) =
+* Security fixes, thanks to Zen for responsible disclosure
+* New: Admin setting "Disable upload email notifications" to override per-user preferences and turn off document-upload emails site-wide. Thanks to davinian for the feature.
 
 = Version 2.1 (10 July 2025) =
 * Bug fix: A user can edit and delete his/her uploaded files

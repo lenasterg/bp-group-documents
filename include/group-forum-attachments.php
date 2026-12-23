@@ -1,6 +1,6 @@
 <?php
 // Exit if accessed directly
-if (! defined('ABSPATH') ) {
+if (!defined('ABSPATH')) {
     exit;
 }
 // Add group document uploading to new forum posts
@@ -10,8 +10,7 @@ add_action('groups_forum_new_reply_after', 'bp_group_documents_forum_attachments
 /**
  *
  */
-function bp_group_documents_forum_attachments_upload_attachment()
-{
+function bp_group_documents_forum_attachments_upload_attachment() {
     ?>
     <div>
         <a id="bp_group_documents_forum_upload_toggle" href="#"><?php esc_html_e('Upload document (+)', 'bp-group-documents'); ?></a>
@@ -25,10 +24,10 @@ function bp_group_documents_forum_attachments_upload_attachment()
             <label><?php esc_html_e('Display Name:', 'bp-group-documents'); ?></label>
             <input type="text" name="bp_group_documents_name" id="bp-group-documents-name" />
 
-    <?php if (BP_GROUP_DOCUMENTS_SHOW_DESCRIPTIONS ) { ?>
+            <?php if (BP_GROUP_DOCUMENTS_SHOW_DESCRIPTIONS) { ?>
                 <label><?php esc_html_e('Description:', 'bp-group-documents'); ?></label>
                 <textarea name="bp_group_documents_description" id="bp-group-documents-description"></textarea>
-    <?php } ?>
+            <?php } ?>
         </div>
     </div>
     <?php
@@ -38,26 +37,24 @@ function bp_group_documents_forum_attachments_upload_attachment()
 add_filter('group_forum_topic_text_before_save', 'bp_group_documents_forum_attachments_topic_text', 10, 1);
 add_filter('group_forum_post_text_before_save', 'bp_group_documents_forum_attachments_topic_text', 10, 1);
 
-
 /**
  *
  * @param  type $topic_text
  * @return type
  */
-function bp_group_documents_forum_attachments_topic_text( $topic_text )
-{
+function bp_group_documents_forum_attachments_topic_text($topic_text) {
     $bp = buddypress();
 
-    if (! empty($_FILES) ) {
-        $document           = new BP_Group_Documents();
-        $document->user_id  = get_current_user_id();
+    if (!empty($_FILES)) {
+        $document = new BP_Group_Documents();
+        $document->user_id = get_current_user_id();
         $document->group_id = $bp->groups->current_group->id;
         /* Never trust an input box */
         //        $document->name =  $_POST['bp_group_documents_name'];
         //        $document->description = $_POST['bp_group_documents_description'];
-        $document->name        = sanitize_text_field(wp_unslash($_POST['bp_group_documents_name']));
+        $document->name = sanitize_text_field(wp_unslash($_POST['bp_group_documents_name']));
         $document->description = sanitize_textarea_field(wp_unslash($_POST['bp_group_documents_description']));
-        if ($document->save() ) {
+        if ($document->save()) {
             do_action('bp_group_documents_add_success', $document);
             bp_core_add_message(esc_html__('Document successfully uploaded', 'bp-group-documents'));
             return $topic_text . bp_group_documents_forum_attachments_document_link($document);
@@ -66,22 +63,20 @@ function bp_group_documents_forum_attachments_topic_text( $topic_text )
     return $topic_text;
 }
 
-
 /**
  * Returns html that links to a group document
  *
  * @param  type $document
  * @return type
  */
-function bp_group_documents_forum_attachments_document_link( $document )
-{
-    $html = "<br /><a class='group-documents-title' id='group-document-link-{$document->id}' href='".esc_url($document->get_url())."' target='_blank'>".esc_html($document->name);
-    if (get_option('bp_group_documents_display_file_size') ) {
+function bp_group_documents_forum_attachments_document_link($document) {
+    $html = "<br /><a class='group-documents-title' id='group-document-link-{$document->id}' href='" . esc_url($document->get_url()) . "' target='_blank'>" . esc_html($document->name);
+    if (get_option('bp_group_documents_display_file_size')) {
         $html .= " <span class='group-documents-filesize'>(" . get_file_size($document) . ')</span>';
     }
     $html .= '</a>';
 
-    if (BP_GROUP_DOCUMENTS_SHOW_DESCRIPTIONS && $document->description ) {
+    if (BP_GROUP_DOCUMENTS_SHOW_DESCRIPTIONS && $document->description) {
         $html .= "<br /><span class='group-documents-description'>" . nl2br(stripslashes_deep($document->description)) . '</span>';
     }
 
@@ -91,8 +86,7 @@ function bp_group_documents_forum_attachments_document_link( $document )
 // Allow the id attribute in <a> tags so download counting works.
 add_filter('bp_forums_allowed_tags', 'bp_group_documents_forum_attachments_allowed_tags', 10, 1);
 
-function bp_group_documents_forum_attachments_allowed_tags( $forums_allowedtags )
-{
+function bp_group_documents_forum_attachments_allowed_tags($forums_allowedtags) {
     $forums_allowedtags['a']['id'] = array();
 
     return $forums_allowedtags;

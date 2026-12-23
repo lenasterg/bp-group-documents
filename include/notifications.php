@@ -12,7 +12,6 @@ if (! defined('ABSPATH') ) {
  * bottom of the existing "Group" settings
  *
  * @version 3, Code standards
- *  2, 21/6/2013, stergatu, fix a bug which prevented the notifications setting to be saved
  */
 function bp_group_documents_screen_notification_settings()
 {
@@ -160,4 +159,9 @@ To download the new document directly: %8$s
     } //end foreach
 }
 
-add_action('bp_group_documents_add_success', 'bp_group_documents_email_notification', 10);
+// Site administrators can override every member's per-user preference and disable
+// upload email notifications site-wide via the plugin settings screen. When that
+// option is set, the email notification action is never registered.
+if (! get_option('bp_group_documents_disable_email_notifications') ) {
+    add_action('bp_group_documents_add_success', 'bp_group_documents_email_notification', 10);
+}
