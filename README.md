@@ -100,6 +100,9 @@ Add to your Customizer 'Custom CSS' panel the following:
 * Security fixes, thanks to Zen for responsible disclosure
 * New: Admin setting "Disable upload email notifications" to override per-user preferences and turn off document-upload emails site-wide. Thanks to davinian for the feature.
 
+= Version 2.1.1 (18 June 2026) =
+* New: Admin setting "Disable All Emails" to override per-user preferences and turn off document-upload emails site-wide.
+
 = Version 2.1 (10 July 2025) =
 * Bug fix: A user can edit and delete his/her uploaded files
   
